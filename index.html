@@ -69,7 +69,7 @@ function status(id,msg,type=''){const n=$(id);n.textContent=msg;n.className='sta
 function settings(){return {baseUrl:$('baseUrl').value.trim().replace(/\/+$/,'')||'http://127.0.0.1:3001/v1',apiKey:$('apiKey').value.trim(),model:$('model').value||'auto',ghUser:$('ghUser').value.trim(),ghRepo:$('ghRepo').value.trim(),ghToken:$('ghToken').value.trim(),language:$('language').value,framework:$('framework').value}}
 function saveSettings(){try{localStorage.setItem(KEY,JSON.stringify(settings()))}catch(e){}}
 function loadSettings(){let s={};try{s=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){};for(const k of ['baseUrl','apiKey','ghUser','ghRepo','ghToken','language','framework'])if(s[k]!==undefined)$(k).value=s[k];if(s.model){$('model').innerHTML='';const o=document.createElement('option');o.value=s.model;o.textContent=s.model;$('model').append(o)}}
-function setMode(m){mode=m;document.querySelectorAll('.mode').forEach(b=>b.classList.toggle('active',b.dataset.mode===m));const c=modes[m];$('modeHeading').textContent=c.title;$('modeDescription').textContent=c.desc;$('promptLabel').textContent=c.label;$('modeTag').textContent=c.tag;$('promptTitle').textContent=c.tag+' board';$('bmiPanel').style.display=m==='results'?'block':'none';$('convertPanel').style.display=m==='conversion'?'block':'none';$('runHint').textContent=m==='files'?'Use the file tools below or ask the assistant to create/edit files.':'Uses your configured unified API.'}
+function setMode(m){mode=m;document.querySelectorAll('.mode').forEach(b=>b.classList.toggle('active',b.dataset.mode===m));const c=modes[m];$('modeHeading').textContent=c.title;$('modeDescription').textContent=c.desc;$('promptLabel').textContent=c.label;$('modeTag').textContent=c.tag;$('promptTitle').textContent=c.tag+' board';if($('bmiPanel'))$('bmiPanel').style.display='none';if($('convertPanel'))$('convertPanel').style.display='none';$('runHint').textContent=m==='files'?'Use the file tools below or ask the assistant to create/edit files.':'Uses your configured unified API.'}
 function apiHeaders(){const s=settings(),h={'Content-Type':'application/json'};if(s.apiKey)h.Authorization='Bearer '+s.apiKey;return h}
 async function loadModels(){const s=settings();try{status('settingsStatus','Loading models…');const r=await fetch(s.baseUrl+'/models',{headers:apiHeaders()});if(!r.ok)throw Error('HTTP '+r.status+' '+(await r.text()));const j=await r.json(),arr=Array.isArray(j.data)?j.data:Array.isArray(j)?j:[];if(!arr.length)throw Error('API returned no models');const old=$('model').value;$('model').innerHTML='';arr.forEach(x=>{const id=typeof x==='string'?x:x.id||x.name;if(id){const o=document.createElement('option');o.value=id;o.textContent=id;$('model').append(o)}});if([...$('model').options].some(o=>o.value===old))$('model').value=old;else if([...$('model').options].some(o=>o.value==='auto'))$('model').value='auto';saveSettings();status('settingsStatus','Loaded '+arr.length+' models.','ok')}catch(e){status('settingsStatus','Could not load models: '+e.message,'err')}}
 async function testApi(){const s=settings();try{status('settingsStatus','Testing '+s.baseUrl+' …');const r=await fetch(s.baseUrl+'/models',{headers:apiHeaders()});if(!r.ok)throw Error('HTTP '+r.status);$('apiState').textContent='API connected';status('settingsStatus','API connection successful.','ok')}catch(e){$('apiState').textContent='API not reachable';status('settingsStatus','Connection failed: '+e.message,'err')}}
@@ -114,10 +114,10 @@ $('settingsBtn').onclick=()=>$('settings').classList.toggle('open');$('closeSett
  const pChat=makePage('chat','Conversation','💬','A separate place for your ongoing conversation.');
  const pFiles=makePage('files','Project Files','📁','Manage, import, edit and export your project files.');
  const pPreview=makePage('preview','Live Preview','▶','Run your HTML project in the preview window.');
- const pConvert=makePage('convert','Quick Unit','⇄','Convert common units without an API connection.');
+ 
  const pResults=makePage('results','Latest Response','▤','Read and copy the latest AI response or generated output.');
  const pSettings=makePage('settings','Settings','⚙','Configure your Unified API and GitHub connection.');
- const pBMI=makePage('bmi','BMI Results','♡','Calculate BMI locally using height and weight.');
+ 
  if(side) pCode.append(side);
  if(hero) pCode.insertBefore(hero,pCode.firstChild);
  pCode.append(promptPanel);
@@ -128,12 +128,12 @@ $('settingsBtn').onclick=()=>$('settings').classList.toggle('open');$('closeSett
    if(cols[1]){const card=document.createElement('section');card.className='panel';card.innerHTML='<div class="panel-head"><h3>Live Preview</h3></div>';card.append(cols[1]);pPreview.append(card)}
    projectPanel.remove();
  }
- if(convertPanel)pConvert.append(convertPanel);
- if(bmiPanel)pBMI.append(bmiPanel);
+ 
+ 
  pResults.append(outputPanel);
  pSettings.append(settings);
  layout.replaceWith(nav,host);
- document.querySelectorAll('.mode').forEach(b=>{const oldClick=b.onclick;b.onclick=()=>{if(oldClick)oldClick();const m=b.dataset.mode;const target={coding:'code',planning:'code',chat:'chat',files:'files',conversion:'convert',results:'results'}[m]||'code';show(target);};});
+ document.querySelectorAll('.mode').forEach(b=>{const oldClick=b.onclick;b.onclick=()=>{if(oldClick)oldClick();const m=b.dataset.mode;const target={coding:'code',planning:'code',chat:'chat',files:'files',conversion:'code',results:'results'}[m]||'code';show(target);};});
  const settingsBtn=document.getElementById('settingsBtn');
  if(settingsBtn)settingsBtn.onclick=()=>show('settings');
  const closeSettings=document.getElementById('closeSettings');
