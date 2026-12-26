@@ -7,6 +7,15 @@
 :root{color-scheme:dark;--bg:#090d18;--panel:#111827;--panel2:#182235;--line:#29364d;--text:#e8eefb;--muted:#93a2bb;--accent:#8b7cff;--accent2:#35c9bd;--danger:#ff6b7a;--ok:#43d6a0;--shadow:0 18px 55px #0005}
 :root[data-theme="light"]{color-scheme:light;--bg:#f3f5fb;--panel:#fff;--panel2:#edf0fa;--line:#dce2ef;--text:#182238;--muted:#63718a;--accent:#6555e8;--accent2:#078f86;--shadow:0 15px 40px #34446618}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% -10%,#6456c522,transparent 38%),var(--bg);color:var(--text);font:14px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}button,input,textarea,select{font:inherit}button{cursor:pointer}.app{max-width:1440px;margin:auto;padding:16px;display:grid;gap:14px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;gap:11px;align-items:center}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-weight:900;font-size:18px;color:white;box-shadow:0 8px 25px #7566ed55}.brand h1{font-size:18px;margin:0}.brand small{color:var(--muted)}.actions,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:9px 13px;border-radius:10px;font-weight:650;transition:.2s}.btn:hover{transform:translateY(-1px);border-color:var(--accent)}.btn.primary{background:linear-gradient(120deg,var(--accent),#6758d8);border:0;color:white}.btn.good{background:#159b78;color:white;border:0}.btn:disabled{opacity:.42;cursor:not-allowed;transform:none}.layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:14px}.side,.panel,.workspace{background:var(--panel);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.side{padding:13px;height:max-content;position:sticky;top:12px}.side h3,.section-title{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:8px 8px 12px}.mode{width:100%;border:0;background:transparent;color:var(--muted);padding:12px;border-radius:11px;display:flex;align-items:center;gap:11px;text-align:left;margin:3px 0;font-weight:650}.mode .ico{width:27px;height:27px;border-radius:8px;background:var(--panel2);display:grid;place-items:center}.mode.active{background:color-mix(in srgb,var(--accent) 17%,var(--panel));color:var(--text);outline:1px solid color-mix(in srgb,var(--accent) 42%,transparent)}.side-note{font-size:12px;color:var(--muted);padding:12px 8px;border-top:1px solid var(--line);margin-top:12px}.main{display:grid;gap:14px;min-width:0}.hero{padding:17px 19px;background:linear-gradient(115deg,color-mix(in srgb,var(--accent) 19%,var(--panel)),var(--panel));border:1px solid var(--line);border-radius:17px}.hero h2{margin:0 0 4px;font-size:20px}.hero p{margin:0;color:var(--muted)}.panel{padding:16px;min-width:0}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.panel-head h3{margin:0;font-size:15px}.field{display:grid;gap:6px;margin:10px 0}.field label{font-size:12px;color:var(--muted);font-weight:700}.input,textarea,select{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px 12px;outline:none}.input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 15%,transparent)}textarea{min-height:130px;resize:vertical}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.tabs{display:flex;gap:8px;flex-wrap:wrap}.pill{border:1px solid var(--line);border-radius:99px;padding:6px 10px;color:var(--muted);font-size:12px}.status{padding:9px 11px;border-radius:10px;background:var(--panel2);color:var(--muted);font-size:12px;display:none;overflow-wrap:anywhere}.status.show{display:block}.status.ok{color:var(--ok)}.status.err{color:var(--danger)}.output{white-space:pre-wrap;overflow:auto;max-height:420px;min-height:110px;background:#080c15;color:#dce8ff;border:1px solid var(--line);border-radius:12px;padding:14px;font:12px/1.6 ui-monospace,monospace}.files{display:grid;gap:7px}.file{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:var(--bg)}.file button{border:0;background:transparent;color:var(--muted)}.workspace-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.8fr);gap:12px}.preview{width:100%;height:360px;border:1px solid var(--line);border-radius:12px;background:white}.empty{padding:18px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}.hidden{display:none!important}.settings{display:none}.settings.open{display:block}.chatlog{display:grid;gap:10px;max-height:300px;overflow:auto}.bubble{padding:11px 13px;border-radius:12px;background:var(--panel2);white-space:pre-wrap;overflow-wrap:anywhere}.bubble.user{border:1px solid color-mix(in srgb,var(--accent) 40%,transparent)}.bubble.assistant{border:1px solid var(--line)}.muted{color:var(--muted)}.footer{color:var(--muted);text-align:center;font-size:11px;padding:8px}.spinner{display:inline-block;width:13px;height:13px;border:2px solid #ffffff55;border-top-color:white;border-radius:50%;animation:spin .7s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}@media(max-width:800px){.layout{grid-template-columns:1fr}.side{position:static}.side nav{display:grid;grid-template-columns:repeat(2,1fr)}.workspace-grid{grid-template-columns:1fr}.grid3{grid-template-columns:1fr 1fr}}@media(max-width:480px){.app{padding:10px}.top{align-items:flex-start}.brand small{display:none}.actions .btn{padding:8px}.grid2{grid-template-columns:1fr}.grid3{grid-template-columns:1fr 1fr}.hero h2{font-size:17px}}
+
+/* Multi-page navigation */
+.page-nav{display:flex;gap:8px;overflow-x:auto;padding:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;scrollbar-width:thin}
+.page-nav button{white-space:nowrap;border:1px solid var(--line);background:var(--panel2);color:var(--muted);padding:9px 13px;border-radius:10px;font-weight:650}
+.page-nav button.active{background:color-mix(in srgb,var(--accent) 20%,var(--panel));border-color:var(--accent);color:var(--text)}
+.page-view{display:none;min-width:0}.page-view.active{display:block}
+.page-view .panel{margin:0}.page-intro{margin:0 0 12px;color:var(--muted);font-size:13px}
+@media(max-width:600px){.page-nav{margin:0 -2px}.page-nav button{padding:8px 10px;font-size:12px}}
+
 </style>
 </head>
 <body><div class="app">
@@ -80,4 +89,54 @@ async function pushGithub(){const s=settings();if(!s.ghToken||!s.ghUser||!s.ghRe
 function theme(){const t=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=t;localStorage.setItem('coder_theme',t);$('themeBtn').textContent=t==='light'?'🌙 Theme':'☀️ Theme'}
 $('settingsBtn').onclick=()=>$('settings').classList.toggle('open');$('closeSettings').onclick=()=>$('settings').classList.remove('open');$('saveSettings').onclick=()=>{saveSettings();$('apiState').textContent='Settings saved';status('settingsStatus','Settings saved on this device.','ok')};$('loadModels').onclick=loadModels;$('testApi').onclick=testApi;$('themeBtn').onclick=theme;document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));$('runBtn').onclick=run;$('clearPrompt').onclick=()=>$('prompt').value='';$('clearChat').onclick=()=>{history=[];$('chatlog').innerHTML='<div class="empty">Conversation cleared.</div>'};$('copyOutput').onclick=async()=>{try{await navigator.clipboard.writeText($('output').textContent);status('runStatus','Output copied.','ok')}catch(e){status('runStatus','Clipboard unavailable in this browser.','err')}};$('clearOutput').onclick=()=>$('output').textContent='';$('addFile').onclick=()=>{const p=window.prompt('New file path (for example src/app.js):');if(p&&p.trim()){files[p.trim()]= '';renderFiles();selectFile(p.trim())}};$('importFilesBtn').onclick=()=>$('importFiles').click();$('importFiles').onchange=async e=>{for(const file of [...e.target.files]){const text=await file.text();files[file.webkitRelativePath||file.name]=text}renderFiles();status('runStatus','Imported '+e.target.files.length+' file(s).','ok');e.target.value=''};$('saveFile').onclick=saveActive;$('copyFile').onclick=async()=>{try{await navigator.clipboard.writeText($('fileEditor').value);status('runStatus','File copied.','ok')}catch(e){status('runStatus','Copy failed: '+e.message,'err')}};$('previewBtn').onclick=preview;$('downloadBtn').onclick=downloadZip;$('pushBtn').onclick=pushGithub;$('openFileBtn').onclick=()=>{if(active)window.open(URL.createObjectURL(new Blob([files[active]],{type:'text/plain'})),'_blank')};$('fileEditor').addEventListener('input',()=>{if(active){files[active]=$('fileEditor').value;persistFiles()}});$('bmiCalc').onclick=()=>{const h=Number($('bmiHeight').value)/100,w=Number($('bmiWeight').value);if(!(h>0&&w>0)){status('bmiResult','Enter a valid height and weight.','err');return}const bmi=w/(h*h),cat=bmi<18.5?'Underweight':bmi<25?'Normal range':bmi<30?'Overweight':'Obesity range';status('bmiResult','BMI: '+bmi.toFixed(1)+' — '+cat,'ok')};$('convertBtn').onclick=()=>{const v=Number($('convValue').value),type=$('convType').value;if(!Number.isFinite(v)||$('convValue').value===''){status('convertResult','Enter a valid number.','err');return}const map={'cm-in':[v/2.54,'inches'],'in-cm':[v*2.54,'cm'],'kg-lb':[v*2.2046226218,'lb'],'lb-kg':[v/2.2046226218,'kg'],'c-f':[v*9/5+32,'°F'],'f-c':[(v-32)*5/9,'°C'],'km-mi':[v/1.609344,'miles'],'mi-km':[v*1.609344,'km']};const [n,u]=map[type];status('convertResult',n.toFixed(4)+' '+u,'ok')};['baseUrl','apiKey','ghUser','ghRepo','ghToken','language','framework'].forEach(id=>$(id).addEventListener('change',saveSettings));loadSettings();renderFiles();setMode('coding');try{const t=localStorage.getItem('coder_theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
 })();
+
+/* Turn the long dashboard into separate pages without removing existing features. */
+(function(){
+ const app=document.querySelector('.app'), header=document.querySelector('.top'), layout=document.querySelector('.layout');
+ if(!app||!header||!layout)return;
+ const main=layout.querySelector('.main'), side=layout.querySelector('.side');
+ const settings=document.getElementById('settings');
+ const panels=[...main.children];
+ const hero=panels.find(x=>x.classList.contains('hero'));
+ const promptPanel=panels.find(x=>x.querySelector('#prompt'));
+ const chatPanel=panels.find(x=>x.querySelector('#chatlog'));
+ const projectPanel=panels.find(x=>x.querySelector('#fileList'));
+ const bmiPanel=document.getElementById('bmiPanel');
+ const convertPanel=document.getElementById('convertPanel');
+ const outputPanel=panels.find(x=>x.querySelector('#output'));
+ const originalWorkspace=projectPanel&&projectPanel.querySelector('.workspace-grid');
+ if(!promptPanel||!chatPanel||!projectPanel||!outputPanel)return;
+ const nav=document.createElement('nav');nav.className='page-nav';nav.setAttribute('aria-label','Studio pages');
+ const host=document.createElement('div');host.id='pageHost';
+ const makePage=(id,label,icon,description)=>{const p=document.createElement('section');p.className='page-view';p.dataset.page=id;p.innerHTML='<p class="page-intro">'+description+'</p>';host.append(p);const b=document.createElement('button');b.type='button';b.textContent=icon+' '+label;b.dataset.target=id;b.onclick=()=>show(id);nav.append(b);return p};
+ const show=id=>{host.querySelectorAll('.page-view').forEach(p=>p.classList.toggle('active',p.dataset.page===id));nav.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.target===id));};
+ const pCode=makePage('code','Code Workspace','⌨','Build, edit and send instructions to your AI coding assistant.');
+ const pChat=makePage('chat','Conversation','💬','A separate place for your ongoing conversation.');
+ const pFiles=makePage('files','Project Files','📁','Manage, import, edit and export your project files.');
+ const pPreview=makePage('preview','Live Preview','▶','Run your HTML project in the preview window.');
+ const pConvert=makePage('convert','Quick Unit','⇄','Convert common units without an API connection.');
+ const pResults=makePage('results','Latest Response','▤','Read and copy the latest AI response or generated output.');
+ const pSettings=makePage('settings','Settings','⚙','Configure your Unified API and GitHub connection.');
+ const pBMI=makePage('bmi','BMI Results','♡','Calculate BMI locally using height and weight.');
+ if(hero) pCode.insertBefore(hero,pCode.firstChild);
+ pCode.append(promptPanel);
+ pChat.append(chatPanel);
+ if(originalWorkspace){
+   const cols=[...originalWorkspace.children];
+   if(cols[0]){const card=document.createElement('section');card.className='panel';card.innerHTML='<div class="panel-head"><h3>Project files and editor</h3></div>';card.append(cols[0]);pFiles.append(card)}
+   if(cols[1]){const card=document.createElement('section');card.className='panel';card.innerHTML='<div class="panel-head"><h3>Live Preview</h3></div>';card.append(cols[1]);pPreview.append(card)}
+   projectPanel.remove();
+ }
+ if(convertPanel)pConvert.append(convertPanel);
+ if(bmiPanel)pBMI.append(bmiPanel);
+ pResults.append(outputPanel);
+ pSettings.append(settings);
+ layout.replaceWith(nav,host);
+ const settingsBtn=document.getElementById('settingsBtn');
+ if(settingsBtn)settingsBtn.onclick=()=>show('settings');
+ const closeSettings=document.getElementById('closeSettings');
+ if(closeSettings)closeSettings.onclick=()=>show('code');
+ show('code');
+})();
+
 </script></body></html>
