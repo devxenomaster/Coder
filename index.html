@@ -107,14 +107,14 @@ try{const j=await generateWithFallback(system,prompt);const raw=j?.choices?.[0]?
 const looksLikeQuestionnaire = (res, responseText) => {
  const paths=(res.files||[]).map(f=>String(f.path||'').toLowerCase());
  const body=String(responseText||'').toLowerCase();
- const onlyQuestionFiles=paths.length>0&&paths.every(p=>/(^|\\/)(questions?|clarifications?)(\\.txt|\\.md)?$/.test(p));
+ const onlyQuestionFiles=paths.length>0&&paths.every(p=>/^(questions?|clarifications?)(\.txt|\.md)?$/.test(p.split('/').pop()));
  const asksBeforeBuild=/before starting.{0,100}(clarification|questions)|please answer the questions|need a few clarifications|light ai assistant/i.test(body);
  return onlyQuestionFiles || (asksBeforeBuild && paths.length<3);
 };
 if(looksLikeQuestionnaire(result,raw)){
  status('generateStatus','AI ने गलती से सवालों की फाइल बनाई है। अब उसी जवाब को project files में बदलने के लिए सुधार रहा हूँ…');
  const repairSystem='You are Coder, a senior software engineer. The previous model response was invalid because it asked clarification questions instead of building the requested software. Do not ask questions. Do not create questions.txt, questionnaire.txt, clarification files, onboarding text, or a plan-only response. Treat missing nonessential details with sensible defaults. Preserve the exact app/project name supplied by the user; never substitute a previous project name. Build the complete requested project now. Return ONLY valid JSON: {"project_type":"android","summary":"...","files":[{"path":"relative/path","content":"complete file content"}]}. For an app request default to native Android Kotlin + Jetpack Compose. Include all required build files, manifest, source, resources, README and preview/preview.html. No placeholders or pseudo-code.';
- const repairPrompt='Build the actual complete project from this original user specification. Do not ask any questions. Original specification:\\n'+prompt+'\\n\\nThe previous invalid response was:\\n'+String(raw).slice(0,14000)+'\\n\\nReturn the complete project JSON now.';
+ const repairPrompt='Build the actual complete project from this original user specification. Do not ask any questions. Original specification:\n'+prompt+'\n\nThe previous invalid response was:\n'+String(raw).slice(0,14000)+'\n\nReturn the complete project JSON now.';
  const fixed=await generateWithFallback(repairSystem,repairPrompt);
  const fixedRaw=fixed?.choices?.[0]?.message?.content??fixed?.choices?.[0]?.text??'';
  result=parseResponse(fixedRaw);
