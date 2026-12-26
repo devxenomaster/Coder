@@ -118,6 +118,7 @@ $('settingsBtn').onclick=()=>$('settings').classList.toggle('open');$('closeSett
  const pResults=makePage('results','Latest Response','▤','Read and copy the latest AI response or generated output.');
  const pSettings=makePage('settings','Settings','⚙','Configure your Unified API and GitHub connection.');
  const pBMI=makePage('bmi','BMI Results','♡','Calculate BMI locally using height and weight.');
+ if(side) pCode.append(side);
  if(hero) pCode.insertBefore(hero,pCode.firstChild);
  pCode.append(promptPanel);
  pChat.append(chatPanel);
@@ -132,6 +133,7 @@ $('settingsBtn').onclick=()=>$('settings').classList.toggle('open');$('closeSett
  pResults.append(outputPanel);
  pSettings.append(settings);
  layout.replaceWith(nav,host);
+ document.querySelectorAll('.mode').forEach(b=>{const oldClick=b.onclick;b.onclick=()=>{if(oldClick)oldClick();const m=b.dataset.mode;const target={coding:'code',planning:'code',chat:'chat',files:'files',conversion:'convert',results:'results'}[m]||'code';show(target);};});
  const settingsBtn=document.getElementById('settingsBtn');
  if(settingsBtn)settingsBtn.onclick=()=>show('settings');
  const closeSettings=document.getElementById('closeSettings');
