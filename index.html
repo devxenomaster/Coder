@@ -113,6 +113,38 @@ if(isAndroid&&!hasPreview){
  const previewPrompt='Create preview/preview.html for this Android app. User request: '+prompt+'\nProject summary: '+projectSummary+'\nRelevant source files:\n'+source+'\nThe preview must show the app main screen and provide sample interactions where appropriate.';
  try{const pj=await generateWithFallback(previewSystem,previewPrompt);const pr=parseResponse(pj?.choices?.[0]?.message?.content??pj?.choices?.[0]?.text??'');for(const pf of pr.files){const pp=String(pf.path||'').replace(/^\/+/, '');if(pp==='preview/preview.html'||pp==='preview.html')files[pp]=String(pf.content??'')}if(!Object.keys(files).some(p=>/^preview\/preview\.html$/i.test(p)||/^preview\.html$/i.test(p)))throw Error('Preview file was not returned');status('generateStatus','Android project और visual preview दोनों तैयार हैं।','ok')}catch(previewError){status('generateStatus','Android project बन गया, लेकिन preview auto-generation असफल रहा: '+previewError.message,'error')}
 }
+if(/android/i.test(projectType)||Object.keys(files).some(p=>/AndroidManifest\\.xml$|\\.kt$/.test(p))){
+files['.github/workflows/android-build.yml']=[
+'name: Android Debug APK',
+'on:',
+'  workflow_dispatch:',
+'  push:',
+'    paths:',
+"      - 'app/**'",
+"      - '**.kt'",
+"      - '**.kts'",
+"      - 'gradle.properties'",
+'permissions:',
+'  contents: read',
+'jobs:',
+'  build:',
+'    runs-on: ubuntu-latest',
+'    steps:',
+'      - uses: actions/checkout@v4',
+'      - uses: actions/setup-java@v4',
+'        with:',
+'          distribution: temurin',
+"          java-version: '17'",
+'      - uses: gradle/actions/setup-gradle@v4',
+'      - name: Build debug APK',
+'        run: gradle assembleDebug',
+'      - uses: actions/upload-artifact@v4',
+'        with:',
+'          name: Android-debug-apk',
+'          path: app/build/outputs/apk/debug/*.apk',
+'          if-no-files-found: error'
+].join('\\n');
+}
 localStorage.setItem(PROJECT,JSON.stringify({files,projectType,projectSummary}));renderFiles();renderPreview();$('outputSummary').textContent=projectSummary;$('projectInfo').textContent=projectType+' · '+Object.keys(files).length+' files';status('generateStatus','Project तैयार है: '+Object.keys(files).length+' files. Preview तैयार है. GitHub पर auto-push कर रहा हूँ…','ok');
 if(cfg().ghUser&&cfg().ghRepo&&cfg().ghToken){try{const pushed=await pushFilesToGitHub();status('generateStatus',pushed+' GitHub Actions APK build workflow भी जोड़ा गया है.','ok')}catch(pushError){status('generateStatus','Project और preview तैयार हैं, लेकिन GitHub auto-push failed: '+pushError.message,'error')}}else{status('generateStatus','Project और preview तैयार हैं. Auto-push के लिए Settings में GitHub username, repository और token भरें.','error')}}catch(e){status('generateStatus',e.message,'error')}finally{b.disabled=false;b.textContent='✦ Generate project'}}
 function renderFiles(){const box=$('fileList');box.innerHTML='';for(const p of Object.keys(files).sort()){const row=document.createElement('div');row.className='fileitem';const btn=document.createElement('button');btn.textContent='▤ '+p;btn.className=p===activePath?'active':'';btn.onclick=()=>selectFile(p);const info=document.createElement('span');info.className='note';info.textContent=files[p].length+' chars';row.append(btn,info);box.append(row)}$('downloadBtn').disabled=!Object.keys(files).length;$('pushBtn').disabled=!Object.keys(files).length}
