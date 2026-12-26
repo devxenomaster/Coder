@@ -76,16 +76,26 @@ function parseResponse(raw){
 let text=String(raw??'').trim(),o=null;
 if(!text)throw Error('AI ने खाली response दिया.');
 try{o=JSON.parse(text)}catch(e){}
-if(!o){
- const first=text.indexOf('{'),last=text.lastIndexOf('}');
- if(first>=0&&last>first){try{o=JSON.parse(text.slice(first,last+1))}catch(e){}}
+if(!o){const first=text.indexOf('{'),last=text.lastIndexOf('}');if(first>=0&&last>first){try{o=JSON.parse(text.slice(first,last+1))}catch(e){}}}
+if(o&&typeof o==='object'){
+ const get=(obj,...keys)=>{for(const k of keys){const found=Object.keys(obj).find(x=>x.toLowerCase()===k.toLowerCase());if(found!==undefined)return obj[found]}};
+ const type=get(o,'project_type','projectType','type')||'unknown';
+ const summary=get(o,'summary','description','project_summary')||'';
+ let list=get(o,'files','project_files','generated_files','source_files');
+ if(list&&Array.isArray(list)){
+  const normalized=list.map(f=>({path:get(f,'path','file_path','filename','name'),content:get(f,'content','code','source','text')}));
+  const valid=normalized.filter(f=>f.path&&f.content!==undefined);
+  if(valid.length)return {type,summary,files:valid};
+ }
+ if(list&&typeof list==='object'){
+  const valid=Object.entries(list).map(([path,content])=>({path,content:typeof content==='string'?content:(get(content||{},'content','code','source')??'')}));
+  if(valid.length)return {type,summary,files:valid};
+ }
 }
-if(o&&Array.isArray(o.files))return {type:o.project_type||'unknown',summary:o.summary||'',files:o.files};
-if(o&&o.files&&typeof o.files==='object')return {type:o.project_type||'unknown',summary:o.summary||'',files:Object.entries(o.files).map(([path,content])=>({path,content}))};
 const re=/<file\s+path=["']([^"']+)["']\s*>([\s\S]*?)<\/file>/gi;let m,a=[];
 while((m=re.exec(text)))a.push({path:m[1],content:m[2]});
 if(a.length)return {type:'unknown',files:a};
-throw Error('AI response में पहचानने योग्य project files नहीं मिलीं। Response की शुरुआत: '+text.slice(0,260));
+throw Error('AI response में project files नहीं मिलीं। JSON में files/PROJECT_FILES की सूची मौजूद नहीं है। Response की शुरुआत: '+text.slice(0,260));
 }
 function classify(p){const x=p.toLowerCase();if(/android|apk|kotlin|jetpack compose|mobile app/.test(x))return'android';if(/website|web app|webpage|html|css|javascript|landing page/.test(x))return'web';if(/game|unity|unreal/.test(x))return'game';if(/python|script|automation|cli/.test(x))return'software';return'auto'}
 async function chatWithModel(model,system,prompt){const c=cfg();const r=await fetch(c.baseUrl+'/chat/completions',{method:'POST',headers:headers(),body:JSON.stringify({model,messages:[{role:'system',content:system},{role:'user',content:prompt}],temperature:.2})});showQuota(model,r.headers,null);if(!r.ok){const body=(await r.text()).slice(0,700);const e=new Error('HTTP '+r.status+': '+body);e.status=r.status;e.body=body;throw e}const data=await r.json();showQuota(model,r.headers,data.usage);return data}
