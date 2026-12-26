@@ -72,7 +72,26 @@ $('menuBtn').onclick=openDrawer;$('closeDrawer').onclick=closeDrawer;$('applyGro
 $('saveSettingsBtn').onclick=()=>{try{saveCfg();status('settingsStatus','Settings saved on this device.','ok')}catch(e){status('settingsStatus',e.message,'error')}};
 $('testApiBtn').onclick=async()=>{try{status('settingsStatus','Testing API…');await api('/models');status('settingsStatus','API connection successful.','ok')}catch(e){status('settingsStatus',e.message,'error')}};
 $('modelsBtn').onclick=async()=>{try{status('settingsStatus','Loading models…');const j=await (await api('/models')).json(),a=j.data||j.models||[];if(a.length&&!$('model').value)$('model').value=a[0].id||a[0].name||'';status('settingsStatus',a.length?'Models loaded. Select/type a model.':'No model list; enter model name manually.','ok')}catch(e){status('settingsStatus',e.message,'error')}};
-function parseResponse(raw){let o=null;try{o=JSON.parse(raw.trim())}catch(e){}if(!o){const m=raw.match(/```(?:json)?\s*([\s\S]*?)```/i);if(m)try{o=JSON.parse(m[1])}catch(e){}}if(o&&Array.isArray(o.files))return {type:o.project_type||'unknown',files:o.files};const re=/<file\s+path=["']([^"']+)["']\s*>([\s\S]*?)<\/file>/gi;let m,a=[];while((m=re.exec(raw)))a.push({path:m[1],content:m[2]});if(a.length)return {type:'unknown',files:a};throw Error('AI response में project files नहीं मिलीं. फिर Generate करें.')}
+function parseResponse(raw){
+let text=String(raw??'').trim(),o=null;
+if(!text)throw Error('AI ने खाली response दिया.');
+const candidates=[text,...[...text.matchAll(/```(?:json)?\\s*([\\s\\S]*?)```/gi)].map(x=>x[1])];
+for(const candidate of candidates){try{const v=JSON.parse(candidate);if(v&&typeof v==='object'){o=v;break}}catch(e){}}
+if(!o){
+ const first=text.indexOf('{'),last=text.lastIndexOf('}');
+ if(first>=0&&last>first){try{o=JSON.parse(text.slice(first,last+1))}catch(e){}}
+}
+if(o&&Array.isArray(o.files))return {type:o.project_type||'unknown',summary:o.summary||'',files:o.files};
+if(o&&o.files&&typeof o.files==='object')return {type:o.project_type||'unknown',summary:o.summary||'',files:Object.entries(o.files).map(([path,content])=>({path,content}))};
+const re=/<file\\s+path=["']([^"']+)["']\\s*>([\\s\\S]*?)<\\/file>/gi;let m,a=[];
+while((m=re.exec(text)))a.push({path:m[1],content:m[2]});
+if(a.length)return {type:'unknown',files:a};
+const lines=text.split('\\n');let current=null,buf=[],md=[];
+for(const line of lines){const h=line.match(/^\\s*```(?:[a-zA-Z0-9_+.-]+)?\\s*$/);const path=line.match(/^\\s*(?:File|Filename|Path)\\s*:\\s*`?([^:`]+\\.[^:`]+)`?\\s*$/i);if(path){if(current)md.push({path:current,content:buf.join('\\n')});current=path[1].trim();buf=[];continue}if(current)buf.push(line)}
+if(current)md.push({path:current,content:buf.join('\\n')});
+if(md.length)return {type:'unknown',files:md};
+throw Error('AI response में पहचानने योग्य project files नहीं मिलीं। Response की शुरुआत: '+text.slice(0,260));
+}
 function classify(p){const x=p.toLowerCase();if(/android|apk|kotlin|jetpack compose|mobile app/.test(x))return'android';if(/website|web app|webpage|html|css|javascript|landing page/.test(x))return'web';if(/game|unity|unreal/.test(x))return'game';if(/python|script|automation|cli/.test(x))return'software';return'auto'}
 async function chatWithModel(model,system,prompt){const c=cfg();const r=await fetch(c.baseUrl+'/chat/completions',{method:'POST',headers:headers(),body:JSON.stringify({model,messages:[{role:'system',content:system},{role:'user',content:prompt}],temperature:.2})});showQuota(model,r.headers,null);if(!r.ok){const body=(await r.text()).slice(0,700);const e=new Error('HTTP '+r.status+': '+body);e.status=r.status;e.body=body;throw e}const data=await r.json();showQuota(model,r.headers,data.usage);return data}
 async function getFallbackModels(primary){try{const r=await fetch(cfg().baseUrl+'/models',{headers:headers()});if(!r.ok)return[];const j=await r.json();const list=(j.data||[]).filter(m=>m&&m.id&&m.active!==false).map(m=>m.id).filter(id=>id!==primary);const score=id=>{const x=id.toLowerCase();if(x.includes('gpt-oss'))return 1;if(x.includes('qwen'))return 2;if(x.includes('kimi'))return 3;if(x.includes('deepseek'))return 4;if(x.includes('llama'))return 5;if(x.includes('gemma'))return 6;return 20};return list.filter(id=>/gpt-oss|qwen|kimi|deepseek|llama|gemma/i.test(id)).sort((a,b)=>score(a)-score(b)).slice(0,5)}catch(e){return[]}}
