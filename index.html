@@ -109,7 +109,7 @@ $('settingsBtn').onclick=()=>$('settings').classList.toggle('open');$('closeSett
  const nav=document.createElement('nav');nav.className='page-nav';nav.setAttribute('aria-label','Studio pages');
  const host=document.createElement('div');host.id='pageHost';
  const makePage=(id,label,icon,description)=>{const p=document.createElement('section');p.className='page-view';p.dataset.page=id;p.innerHTML='<p class="page-intro">'+description+'</p>';host.append(p);const b=document.createElement('button');b.type='button';b.textContent=icon+' '+label;b.dataset.target=id;b.onclick=()=>show(id);nav.append(b);return p};
- const show=id=>{host.querySelectorAll('.page-view').forEach(p=>p.classList.toggle('active',p.dataset.page===id));nav.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.target===id));};
+ const show=id=>{host.querySelectorAll('.page-view').forEach(p=>p.classList.toggle('active',p.dataset.page===id));nav.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.target===id));if(settings)settings.classList.toggle('open',id==='settings');};
  const pCode=makePage('code','Code Workspace','⌨','Build, edit and send instructions to your AI coding assistant.');
  const pChat=makePage('chat','Conversation','💬','A separate place for your ongoing conversation.');
  const pFiles=makePage('files','Project Files','📁','Manage, import, edit and export your project files.');
